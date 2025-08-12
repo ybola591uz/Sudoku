@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sudoku</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f5f5f5;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 20px auto;
+  }
+  td {
+    border: 1px solid #555;
+    width: 40px;
+    height: 40px;
+  }
+  input {
+    width: 38px;
+    height: 38px;
+    text-align: center;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    background: #fff;
+  }
+  /* Qalin chiziqlar */
+  td:nth-child(3n) {
+    border-right: 2px solid black;
+  }
+  tr:nth-child(3n) td {
+    border-bottom: 2px solid black;
+  }
+</style>
+</head>
+<body>
+
+<h1>Sudoku</h1>
+<table id="sudoku-grid"></table>
+<button onclick="checkSudoku()">✅ Tekshirish</button>
+
+<script>
+const puzzle = [
+  [5,3,"","",7,"","","",""],
+  [6,"","",1,9,5,"","",""],
+  ["",9,8,"","","","",6,""],
+  [8,"","","",6,"","","",3],
+  [4,"","",8,"",3,"","",1],
+  [7,"","","",2,"","","",6],
+  ["",6,"","","","",2,8,""],
+  ["","","",4,1,9,"","",5],
+  ["","","","",8,"","",7,9]
+];
+
+function createGrid(){
+  const table = document.getElementById('sudoku-grid');
+  for(let r=0; r<9; r++){
+    const row = document.createElement('tr');
+    for(let c=0; c<9; c++){
+      const cell = document.createElement('td');
+      const input = document.createElement('input');
+      if(puzzle[r][c] !== "") {
+        input.value = puzzle[r][c];
+        input.disabled = true;
+        input.style.background = "#eee";
+      }
+      cell.appendChild(input);
+      row.appendChild(cell);
+    }
+    table.appendChild(row);
+  }
+}
+
+function checkSudoku(){
+  const inputs = document.querySelectorAll('input');
+  let correct = true;
+  let index = 0;
+  for(let r=0; r<9; r++){
+    for(let c=0; c<9; c++){
+      const val = parseInt(inputs[index].value) || 0;
+      if(val < 1 || val > 9) correct = false;
+      index++;
+    }
+  }
+  alert(correct ? "✅ Yaxshi ishlading!" : "❌ Xato yoki bo‘sh katak bor!");
+}
+
+createGrid();
+</script>
+
+</body>
+</html>
